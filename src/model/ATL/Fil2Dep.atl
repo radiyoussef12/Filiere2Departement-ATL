@@ -1,0 +1,44 @@
+-- @path MMSource=/FilierDepartement/model/Metamodels/Filiere.ecore
+-- @path MMCible=/FilierDepartement/model/Metamodels/Departement.ecore
+
+module Filiere2Departement;
+create OUT : departement from IN : filiere;
+
+
+-- Transformation d'un Module source en ModuleCible
+rule Module2ModuleCible {
+    from
+        m : filiere!Module
+    to
+        mc : departement!ModuleCible (
+            nom <- m.nom,
+            specialite <- m.specialite,
+            nomFiliere <- m.filiere.nom,
+            specialiteFiliere <- m.filiere.specialite,
+            semestre <- m.semestre
+            -- la référence au departement sera définie dans la règle de haut niveau
+        )
+}
+
+-- Transformation d'un ensemble de Modules vers un seul Departement
+-- Cette règle crée un Departement par nom unique (si souhaité, on peut filtrer plus tard)
+rule DepartementCreator {
+    from
+        m : filiere!Module (
+            -- assure qu'on ne traite qu'une seule fois chaque departement par nom
+            not filiere!Module.allInstances()->exists(x | 
+                x <> m and x.departement = m.departement and x.filiere.etablissement.nom = m.filiere.etablissement.nom
+            )
+        )
+    to
+        d : departement!Departement (
+            nom <- m.departement,
+            nomEtablissement <- m.filiere.etablissement.nom,
+            modules <- filiere!Module.allInstances()
+                        ->select(x | x.departement = m.departement and x.filiere.etablissement.nom = m.filiere.etablissement.nom)
+                        ->collect(mc | thisModule.resolveTemp(mc, 'mc'))
+        )
+}
+
+-- helper pour associer ModuleCible au Departement correspondant (optionnel)
+-- sinon il faut directement lier dans le Departement

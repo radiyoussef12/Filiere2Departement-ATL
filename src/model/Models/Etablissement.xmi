@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<filiere:Etablissement
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:filiere="http://www.example.org/filiere"
+    xsi:schemaLocation="http://www.example.org/filiere ../Metamodels/Filiere.ecore"
+    nom="FSR"
+    adresse="Rabat Agdal">
+
+  <!-- Filière 1 : SNIA -->
+  <filieres nom="SNIA" specialite="IA" type="Master">
+    <modules nom="Ingénierie Dirigée par les Modèles" specialite="Génie Logiciel" semestre="S1" departement="Informatique"/>
+    <modules nom="Deep Learning" specialite="IA" semestre="S2" departement="Informatique"/>
+    <modules nom="Big Data" specialite="Data" semestre="S2" departement="Informatique"/>
+    <modules nom="Systèmes Distribués" specialite="Systèmes" semestre="S1" departement="Informatique"/>
+    <modules nom="Web Sémantique" specialite="Web" semestre="S2" departement="Informatique"/>
+    <modules nom="Apprentissage Automatique" specialite="IA" semestre="S1" departement="Informatique"/>
+    <modules nom="Optimisation" specialite="Math" semestre="S2" departement="Mathématiques"/>
+  </filieres>
+
+  <!-- Filière 2 : GL -->
+  <filieres nom="GL" specialite="Génie Logiciel" type="LP">
+    <modules nom="Programmation Java" specialite="POO" semestre="S1" departement="Informatique"/>
+    <modules nom="Base de Données" specialite="SGBD" semestre="S1" departement="Informatique"/>
+    <modules nom="Méthodes Agiles" specialite="Dev" semestre="S2" departement="Informatique"/>
+    <modules nom="Qualité Logicielle" specialite="Génie Logiciel" semestre="S2" departement="Informatique"/>
+    <modules nom="Test Logiciel" specialite="Génie Logiciel" semestre="S1" departement="Informatique"/>
+    <modules nom="Conception UML" specialite="Génie Logiciel" semestre="S1" departement="Informatique"/>
+    <modules nom="Développement Web" specialite="Web" semestre="S2" departement="Informatique"/>
+  </filieres>
+
+  <!-- Filière 3 : Mathématiques -->
+  <filieres nom="Mathématiques" specialite="Math Appliquées" type="LF">
+    <modules nom="Analyse 1" specialite="Analyse" semestre="S1" departement="Mathématiques"/>
+    <modules nom="Algèbre Linéaire" specialite="Algèbre" semestre="S1" departement="Mathématiques"/>
+    <modules nom="Probabilités" specialite="Stat" semestre="S2" departement="Mathématiques"/>
+    <modules nom="Statistiques" specialite="Stat" semestre="S2" departement="Mathématiques"/>
+    <modules nom="Optimisation" specialite="Math" semestre="S2" departement="Mathématiques"/>
+    <modules nom="Analyse Numérique" specialite="Math" semestre="S1" departement="Mathématiques"/>
+    <modules nom="Topologie" specialite="Math" semestre="S2" departement="Mathématiques"/>
+  </filieres>
+
+</filiere:Etablissement>

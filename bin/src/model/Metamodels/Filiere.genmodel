@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/FilierDepartement/src" modelPluginID="FilierDepartement"
+    modelName="Filiere" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>Filiere.ecore</foreignModel>
+  <genPackages prefix="Filiere" disposableProviderFactory="true" ecorePackage="Filiere.ecore#/">
+    <genClasses ecoreClass="Filiere.ecore#//Etablissement">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Filiere.ecore#//Etablissement/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Filiere.ecore#//Etablissement/adresse"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Filiere.ecore#//Etablissement/filieres"/>
+    </genClasses>
+    <genClasses ecoreClass="Filiere.ecore#//Filiere">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Filiere.ecore#//Filiere/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Filiere.ecore#//Filiere/specialite"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Filiere.ecore#//Filiere/type"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Filiere.ecore#//Filiere/modules"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Filiere.ecore#//Filiere/etablissement"/>
+    </genClasses>
+    <genClasses ecoreClass="Filiere.ecore#//Module">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Filiere.ecore#//Module/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Filiere.ecore#//Module/specialite"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Filiere.ecore#//Module/semestre"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Filiere.ecore#//Module/departement"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Filiere.ecore#//Module/filiere"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>
